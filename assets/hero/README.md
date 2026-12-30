@@ -1,4 +1,6 @@
-# Hero: cherry
+# Portada anterior
+
+Estos archivos corresponden al diseño anterior. La portada actual utiliza una ilustración SVG en `index.html` y las interacciones de `hero-cherries.js`.
 
 Asset: `cherries.webp`, 1024 × 1024, transparent alpha preserved.
 Generated with the built-in image-generation tool, then compressed to WebP.

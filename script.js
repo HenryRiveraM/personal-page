@@ -7,22 +7,23 @@ const menuLabel = menuButton.querySelector('.sr-only');
 const main = document.querySelector('main');
 const footer = document.querySelector('footer');
 const themeColor = document.querySelector('[data-theme-color]');
-const navLinks = [...document.querySelectorAll('.desktop-nav a, .mobile-nav a')];
+const navLinks = [...document.querySelectorAll('.desktop-nav a[href^="#"], .mobile-nav a[href^="#"]')];
 
-const savedTheme = localStorage.getItem('theme');
+let savedTheme;
+try { savedTheme = localStorage.getItem('theme'); } catch { /* Storage is optional. */ }
 const preferredTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 root.dataset.theme = savedTheme || preferredTheme;
 
 function updateThemeLabel() {
   const nextTheme = root.dataset.theme === 'dark' ? 'claro' : 'oscuro';
   themeButton.setAttribute('aria-label', `Cambiar a modo ${nextTheme}`);
-  themeColor.content = root.dataset.theme === 'dark' ? '#11120f' : '#f4f1ea';
+  themeColor.content = root.dataset.theme === 'dark' ? '#1b1a18' : '#faf6eb';
 }
 
 updateThemeLabel();
 themeButton.addEventListener('click', () => {
   root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  localStorage.setItem('theme', root.dataset.theme);
+  try { localStorage.setItem('theme', root.dataset.theme); } catch { /* Keep the change for this page. */ }
   updateThemeLabel();
 });
 
@@ -127,33 +128,26 @@ sections.forEach((section) => sectionObserver.observe(section));
 document.querySelector('[data-year]').textContent = new Date().getFullYear();
 
 const aboutDialog = document.querySelector('#about-card');
-const aboutTriggers = document.querySelectorAll('a[href="#sobre-mi"]');
-let aboutOpener;
-
-aboutTriggers.forEach((link) => {
-  link.setAttribute('aria-haspopup', 'dialog');
-  link.setAttribute('aria-controls', 'about-card');
-  link.addEventListener('click', (event) => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    aboutOpener = link.closest('.mobile-nav') ? menuButton : link;
-    closeMenu(false);
+if (aboutDialog) {
+  const aboutOpener = document.querySelector('[data-about-trigger]');
+  aboutOpener.hidden = false;
+  aboutOpener.addEventListener('click', () => {
     aboutDialog.showModal();
     document.body.classList.add('about-open');
   });
-});
 
-document.querySelector('[data-about-close]').addEventListener('click', () => aboutDialog.close());
-// Only dismiss when both ends of the gesture are outside the credential.
-let aboutBackdropPressed = false;
-aboutDialog.addEventListener('pointerdown', (event) => {
-  aboutBackdropPressed = event.target === aboutDialog;
-});
-aboutDialog.addEventListener('click', (event) => {
-  if (aboutBackdropPressed && event.target === aboutDialog) aboutDialog.close();
-  aboutBackdropPressed = false;
-});
-aboutDialog.addEventListener('close', () => {
-  document.body.classList.remove('about-open');
-  aboutOpener?.focus({ preventScroll: true });
-});
+  document.querySelector('[data-about-close]').addEventListener('click', () => aboutDialog.close());
+  // Only dismiss when both ends of the gesture are outside the credential.
+  let aboutBackdropPressed = false;
+  aboutDialog.addEventListener('pointerdown', (event) => {
+    aboutBackdropPressed = event.target === aboutDialog;
+  });
+  aboutDialog.addEventListener('click', (event) => {
+    if (aboutBackdropPressed && event.target === aboutDialog) aboutDialog.close();
+    aboutBackdropPressed = false;
+  });
+  aboutDialog.addEventListener('close', () => {
+    document.body.classList.remove('about-open');
+    aboutOpener?.focus({ preventScroll: true });
+  });
+}

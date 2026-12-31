@@ -32,7 +32,7 @@ El enlace «Sobre mí» lleva a la biografía, donde el botón «Ver mi credenci
 
 ## Presentación de proyectos
 
-La portada muestra LitosCAM, BlackSoul, Lils, Coca-Cola Eventos y Rudolft en una selección que rota cada 6,5 segundos mientras está visible. Se puede pausar o cambiar con las flechas, los selectores y el teclado. La interacción manual detiene la rotación; la preferencia de movimiento reducido la desactiva de inicio.
+La portada muestra LitosCAM, BlackSoul, Lils, Coca-Cola Eventos y Rudolft en una selección que rota cada 6,5 segundos mientras está visible. En pantallas táctiles, desliza la imagen o el texto hacia la izquierda para avanzar o hacia la derecha para retroceder. También puedes usar los botones, los selectores y el teclado. Cambiar de proyecto manualmente pausa la rotación. Con movimiento reducido, la rotación comienza en pausa y los cambios son instantáneos.
 
 La galería de `proyectos.html` contiene los ocho proyectos y filtros por Interfaces, UX/UI y Sistemas. Sus fichas tienen enlaces directos, por ejemplo `proyectos.html#lils`, y admiten el botón Atrás del navegador. El video de Lils se carga al reproducirlo. Sin JavaScript, las imágenes y descripciones siguen disponibles.
 

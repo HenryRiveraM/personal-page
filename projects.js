@@ -2,6 +2,7 @@
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const showcase = document.querySelector('[data-work-showcase]');
   if (showcase) {
+    const stage = showcase.querySelector('.work-stage');
     const slides = [...showcase.querySelectorAll('[data-work-slide]')];
     const selectors = [...showcase.querySelectorAll('[data-work-select]')];
     const play = showcase.querySelector('[data-work-play]');
@@ -10,23 +11,30 @@
     let visible = false;
     let hovered = false;
     let timer;
+    let swipe;
+    let blockClick = false;
 
     function schedule() {
       clearTimeout(timer);
-      if (playing && visible && !hovered && !document.hidden) {
+      if (playing && visible && !hovered && !swipe && !document.hidden) {
         timer = setTimeout(() => { show(current + 1); }, 6500);
       }
     }
     function updatePlay() {
       play.setAttribute('aria-label', playing ? 'Pausar rotación automática' : 'Iniciar rotación automática');
-      play.querySelector('[data-play-icon]').textContent = playing ? 'Ⅱ' : '▷';
+      play.toggleAttribute('data-playing', playing);
       play.querySelector('[data-play-label]').textContent = playing ? 'Pausar rotación' : 'Iniciar rotación';
       schedule();
     }
     function stop() { playing = false; updatePlay(); }
     function show(index, manual = false) {
+      if (swipe) resetSwipe();
       current = (index + slides.length) % slides.length;
       slides.forEach((slide, i) => {
+        // Place the two neighbors on opposite sides, including at the wraparound.
+        const distance = (i - current + slides.length) % slides.length;
+        slide.classList.toggle('is-before', distance > slides.length / 2);
+        slide.classList.toggle('is-neighbor', distance === 1 || distance === slides.length - 1);
         slide.classList.toggle('is-active', i === current);
         slide.inert = i !== current;
         slide.setAttribute('aria-hidden', String(i !== current));
@@ -39,6 +47,72 @@
       }
       schedule();
     }
+    function resetSwipe() {
+      swipe = null;
+      stage.classList.remove('is-dragging');
+      stage.style.removeProperty('--drag-x');
+      schedule();
+    }
+
+    stage.addEventListener('pointerdown', (event) => {
+      if (!event.isPrimary) {
+        if (swipe) resetSwipe();
+        return;
+      }
+      blockClick = false;
+      if (event.pointerType !== 'touch') return;
+      swipe = {
+        id: event.pointerId, x: event.clientX, y: event.clientY,
+        time: event.timeStamp, width: stage.clientWidth, dragging: false
+      };
+      clearTimeout(timer);
+    });
+
+    stage.addEventListener('pointermove', (event) => {
+      if (event.pointerId !== swipe?.id) return;
+      const dx = event.clientX - swipe.x;
+      if (!swipe.dragging) {
+        const dy = event.clientY - swipe.y;
+        if (Math.max(Math.abs(dx), Math.abs(dy)) < 8) return;
+        if (Math.abs(dx) <= Math.abs(dy)) return resetSwipe();
+        // Pick up an unfinished transition at its current position.
+        swipe.offset = slides[current].getBoundingClientRect().left - stage.getBoundingClientRect().left;
+        swipe.dragging = true;
+        blockClick = true;
+        stage.setPointerCapture(event.pointerId);
+        stage.classList.add('is-dragging');
+      }
+      if (!motion.matches) {
+        const offset = Math.max(-swipe.width, Math.min(swipe.width, swipe.offset + dx));
+        stage.style.setProperty('--drag-x', offset + 'px');
+      }
+    });
+
+    stage.addEventListener('pointerup', (event) => {
+      if (event.pointerId !== swipe?.id) return;
+      const dx = event.clientX - swipe.x;
+      const distance = Math.abs(dx);
+      const flick = distance >= 28 && distance > (event.timeStamp - swipe.time) * .45;
+      if (swipe.dragging && (distance >= Math.min(swipe.width * .22, 100) || flick)) {
+        show(current - Math.sign(dx), true);
+      } else {
+        resetSwipe();
+      }
+    });
+
+    function cancelSwipe(event) {
+      if (event.pointerId === swipe?.id) resetSwipe();
+    }
+    stage.addEventListener('pointercancel', cancelSwipe);
+    stage.addEventListener('lostpointercapture', (event) => {
+      if (event.target === stage) cancelSwipe(event);
+    });
+    // A drag starting on the artwork must not also open its link.
+    stage.addEventListener('click', (event) => {
+      if (blockClick && event.detail) event.preventDefault();
+      blockClick = false;
+    }, true);
+
     showcase.classList.add('is-enhanced');
     showcase.querySelector('.work-controls').hidden = false;
     showcase.querySelector('.work-selectors').hidden = false;
@@ -48,8 +122,16 @@
     showcase.querySelector('[data-work-prev]').addEventListener('click', () => show(current - 1, true));
     showcase.querySelector('[data-work-next]').addEventListener('click', () => show(current + 1, true));
     play.addEventListener('click', () => { playing = !playing; updatePlay(); });
-    showcase.addEventListener('mouseenter', () => { hovered = true; schedule(); });
-    showcase.addEventListener('mouseleave', () => { hovered = false; schedule(); });
+    showcase.addEventListener('pointerenter', (event) => {
+      if (event.pointerType !== 'mouse') return;
+      hovered = true;
+      schedule();
+    });
+    showcase.addEventListener('pointerleave', (event) => {
+      if (event.pointerType !== 'mouse') return;
+      hovered = false;
+      schedule();
+    });
     // Reading or navigating a project must never be interrupted by rotation.
     showcase.addEventListener('focusin', (event) => { if (!play.contains(event.target)) stop(); });
     showcase.addEventListener('keydown', (event) => {

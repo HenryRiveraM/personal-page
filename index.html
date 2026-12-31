@@ -22,11 +22,11 @@
     <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png" />
     <link rel="manifest" href="site.webmanifest" />
     <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=8" />
+    <link rel="stylesheet" href="styles.css?v=9" />
     <script src="script.js?v=6" defer></script>
     <script src="hero-cherries.js?v=4" defer></script>
-    <link rel="stylesheet" href="projects.css?v=4" />
-    <script src="projects.js?v=1" defer></script>
+    <link rel="stylesheet" href="projects.css?v=6" />
+    <script src="projects.js?v=3" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -58,7 +58,7 @@
             href="https://wa.me/59176916697"
             target="_blank"
             rel="noopener noreferrer">
-            Hablemos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+            Hablemos
           </a>
           <button
             class="menu-button"
@@ -91,7 +91,6 @@
           <div class="hero-actions">
             <a class="button button-primary" href="#proyectos">
               Ver proyectos
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>
             </a>
             <a class="social" href="https://github.com/HenryRiveraM" target="_blank" rel="noopener noreferrer" aria-label="GitHub de Henry Rivera">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.386-1.333-1.755-1.333-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.807 1.305 3.492.998.108-.776.418-1.305.762-1.605-2.665-.3-5.466-1.332-5.466-5.931 0-1.31.465-2.382 1.235-3.222-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.66 1.653.255 2.873.12 3.176.77.84 1.23 1.912 1.23 3.222 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
@@ -190,12 +189,28 @@
       <section class="section shell selected-work" id="proyectos" aria-labelledby="projects-title">
         <div class="section-heading work-heading reveal">
           <div><p class="eyebrow"><span></span> Una selección de mi trabajo</p><h2 id="projects-title">Proyectos<span>.</span></h2></div>
-          <a class="text-link" href="proyectos.html">Ver todos <span class="work-count">08</span> ↗</a>
+          <a class="text-link" href="proyectos.html">Ver todos <span class="work-count">08</span></a>
         </div>
         <div class="work-showcase" data-work-showcase role="region" aria-roledescription="carrusel" aria-label="Proyectos destacados">
           <div class="work-controls" hidden>
-            <button class="work-play" type="button" data-work-play aria-label="Pausar rotación automática"><span data-play-icon aria-hidden="true">Ⅱ</span><span data-play-label>Pausar rotación</span></button>
-            <div class="work-arrows"><span class="work-position" data-work-position aria-hidden="true">01 / 05</span><button type="button" data-work-prev aria-label="Proyecto anterior">←</button><button type="button" data-work-next aria-label="Proyecto siguiente">→</button></div>
+            <button class="work-play" type="button" data-work-play aria-label="Pausar rotación automática">
+              <span class="work-play-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path class="pause-icon" d="M8 5v14M16 5v14"/>
+                  <path class="play-icon" d="M6 4l13 8-13 8Z"/>
+                </svg>
+              </span>
+              <span data-play-label>Pausar rotación</span>
+            </button>
+            <div class="work-arrows">
+              <span class="work-position" data-work-position aria-hidden="true">01 / 05</span>
+              <button type="button" data-work-prev aria-label="Proyecto anterior">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+              </button>
+              <button type="button" data-work-next aria-label="Proyecto siguiente">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+              </button>
+            </div>
           </div>
           <div class="work-stage">
           <article class="work-slide" data-work-slide aria-label="1 de 5: LitosCAM">
@@ -204,12 +219,12 @@
               <h3>LitosCAM</h3>
               <p class="work-subtitle">Del grabado a medida a la cotización por WhatsApp.</p>
               <p class="work-category">Industria · Catálogo</p>
-              <a class="work-discover" href="proyectos.html#litoscam">Explorar proyecto <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a>
+              <a class="button work-discover" href="proyectos.html#litoscam">Explorar proyecto</a>
             </div>
             <a class="work-art work-art--litoscam" href="proyectos.html#litoscam" aria-label="Explorar LitosCAM">
               <span class="work-art-top"><span>Henry Rivera / Proyectos</span><span>01</span></span>
               <span class="work-browser"><span class="work-browser-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="assets/projects/litoscam.webp" srcset="assets/projects/litoscam-800.webp 800w, assets/projects/litoscam.webp 1600w" sizes="(max-width: 900px) calc(100vw - 1.5rem), (max-width: 1240px) 61vw, 740px" width="1600" height="920" alt="Portada de LitosCAM con una máquina grabando el logotipo y accesos a las seis especialidades" loading="lazy" decoding="async" /></span>
-              <span class="work-art-bottom"><span>Industria · Catálogo</span><span aria-hidden="true">↗</span></span>
+              <span class="work-art-bottom">Industria · Catálogo</span>
             </a>
           </article>
           <article class="work-slide" data-work-slide aria-label="2 de 5: BlackSoul">
@@ -218,12 +233,12 @@
               <h3>BlackSoul</h3>
               <p class="work-subtitle">Una carta que se despliega como si fuera de papel.</p>
               <p class="work-category">Café · Carta digital</p>
-              <a class="work-discover" href="proyectos.html#blacksoul">Explorar proyecto <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a>
+              <a class="button work-discover" href="proyectos.html#blacksoul">Explorar proyecto</a>
             </div>
             <a class="work-art work-art--blacksoul" href="proyectos.html#blacksoul" aria-label="Explorar BlackSoul">
               <span class="work-art-top"><span>Henry Rivera / Proyectos</span><span>02</span></span>
               <span class="work-browser"><span class="work-browser-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="assets/projects/blacksoul.webp" srcset="assets/projects/blacksoul-800.webp 800w, assets/projects/blacksoul.webp 1600w" sizes="(max-width: 900px) calc(100vw - 1.5rem), (max-width: 1240px) 61vw, 740px" width="1600" height="920" alt="Carta plegada de BlackSoul sobre una mesa de madera, entre una taza de café y un croissant" loading="lazy" decoding="async" /></span>
-              <span class="work-art-bottom"><span>Café · Carta digital</span><span aria-hidden="true">↗</span></span>
+              <span class="work-art-bottom">Café · Carta digital</span>
             </a>
           </article>
           <article class="work-slide" data-work-slide aria-label="3 de 5: Lils">
@@ -232,12 +247,12 @@
               <h3>Lils</h3>
               <p class="work-subtitle">Una identidad que abre el apetito.</p>
               <p class="work-category">Gastronomía · Web</p>
-              <a class="work-discover" href="proyectos.html#lils">Explorar proyecto <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a>
+              <a class="button work-discover" href="proyectos.html#lils">Explorar proyecto</a>
             </div>
             <a class="work-art work-art--lils" href="proyectos.html#lils" aria-label="Explorar Lils">
               <span class="work-art-top"><span>Henry Rivera / Proyectos</span><span>03</span></span>
               <span class="work-browser"><span class="work-browser-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="assets/projects/lils.webp" srcset="assets/projects/lils-800.webp 800w, assets/projects/lils.webp 1600w" sizes="(max-width: 900px) calc(100vw - 1.5rem), (max-width: 1240px) 61vw, 740px" width="1600" height="920" alt="Página de Lils, hamburguesería con identidad azul y crema, fondo a cuadros y una mascota de hamburguesa" loading="lazy" decoding="async" /></span>
-              <span class="work-art-bottom"><span>Gastronomía · Web</span><span aria-hidden="true">↗</span></span>
+              <span class="work-art-bottom">Gastronomía · Web</span>
             </a>
           </article>
           <article class="work-slide" data-work-slide aria-label="4 de 5: Coca-Cola Eventos">
@@ -246,12 +261,12 @@
               <h3>Coca-Cola Eventos</h3>
               <p class="work-subtitle">Una invitación a vivir algo juntos.</p>
               <p class="work-category">Experiencias · Plataforma</p>
-              <a class="work-discover" href="proyectos.html#coca-cola-eventos">Explorar proyecto <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a>
+              <a class="button work-discover" href="proyectos.html#coca-cola-eventos">Explorar proyecto</a>
             </div>
             <a class="work-art work-art--coca-cola-eventos" href="proyectos.html#coca-cola-eventos" aria-label="Explorar Coca-Cola Eventos">
               <span class="work-art-top"><span>Henry Rivera / Proyectos</span><span>04</span></span>
               <span class="work-browser"><span class="work-browser-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="assets/projects/coca-cola-eventos.webp" srcset="assets/projects/coca-cola-eventos-800.webp 800w, assets/projects/coca-cola-eventos.webp 1600w" sizes="(max-width: 900px) calc(100vw - 1.5rem), (max-width: 1240px) 61vw, 740px" width="1600" height="670" alt="Portada de Coca-Cola Eventos con fondo rojo, oso polar y acceso para explorar eventos y reservar un lugar" loading="lazy" decoding="async" /></span>
-              <span class="work-art-bottom"><span>Experiencias · Plataforma</span><span aria-hidden="true">↗</span></span>
+              <span class="work-art-bottom">Experiencias · Plataforma</span>
             </a>
           </article>
           <article class="work-slide" data-work-slide aria-label="5 de 5: Rudolft">
@@ -260,21 +275,21 @@
               <h3>Rudolft</h3>
               <p class="work-subtitle">Una agencia con carácter propio.</p>
               <p class="work-category">Agencia creativa · Web</p>
-              <a class="work-discover" href="proyectos.html#rudolft">Explorar proyecto <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a>
+              <a class="button work-discover" href="proyectos.html#rudolft">Explorar proyecto</a>
             </div>
             <a class="work-art work-art--rudolft" href="proyectos.html#rudolft" aria-label="Explorar Rudolft">
               <span class="work-art-top"><span>Henry Rivera / Proyectos</span><span>05</span></span>
               <span class="work-browser"><span class="work-browser-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="assets/projects/rudolft.webp" srcset="assets/projects/rudolft-800.webp 800w, assets/projects/rudolft.webp 1600w" sizes="(max-width: 900px) calc(100vw - 1.5rem), (max-width: 1240px) 61vw, 740px" width="1600" height="922" alt="Página principal de Rudolft, una agencia creativa con diseño editorial claro y acentos naranjas" loading="lazy" decoding="async" /></span>
-              <span class="work-art-bottom"><span>Agencia creativa · Web</span><span aria-hidden="true">↗</span></span>
+              <span class="work-art-bottom">Agencia creativa · Web</span>
             </a>
           </article>
           </div>
           <div class="work-selectors" role="group" aria-label="Elegir proyecto destacado" hidden>
-            <button type="button" data-work-select="0" aria-pressed="true"><span>01</span><span>LitosCAM</span><span class="work-selector-arrow" aria-hidden="true">↗</span></button>
-            <button type="button" data-work-select="1" aria-pressed="false"><span>02</span><span>BlackSoul</span><span class="work-selector-arrow" aria-hidden="true">↗</span></button>
-            <button type="button" data-work-select="2" aria-pressed="false"><span>03</span><span>Lils</span><span class="work-selector-arrow" aria-hidden="true">↗</span></button>
-            <button type="button" data-work-select="3" aria-pressed="false"><span>04</span><span>Coca-Cola Eventos</span><span class="work-selector-arrow" aria-hidden="true">↗</span></button>
-            <button type="button" data-work-select="4" aria-pressed="false"><span>05</span><span>Rudolft</span><span class="work-selector-arrow" aria-hidden="true">↗</span></button>
+            <button type="button" data-work-select="0" aria-pressed="true"><span>01</span><span>LitosCAM</span></button>
+            <button type="button" data-work-select="1" aria-pressed="false"><span>02</span><span>BlackSoul</span></button>
+            <button type="button" data-work-select="2" aria-pressed="false"><span>03</span><span>Lils</span></button>
+            <button type="button" data-work-select="3" aria-pressed="false"><span>04</span><span>Coca-Cola Eventos</span></button>
+            <button type="button" data-work-select="4" aria-pressed="false"><span>05</span><span>Rudolft</span></button>
           </div>
           <p class="sr-only" data-work-announcement aria-live="polite" aria-atomic="true"></p>
         </div>
@@ -294,7 +309,7 @@
 
       <section class="section about shell" id="sobre-mi" aria-labelledby="about-title">
         <div class="about-heading reveal"><p class="eyebrow"><span></span> No todo es centrar divs.</p><h2 id="about-title">Sobre mí<span>.</span></h2>
-          <button class="button button-primary" data-about-trigger type="button" aria-haspopup="dialog" aria-controls="about-card" hidden>Ver mi credencial ↗</button></div>
+          <button class="button button-primary" data-about-trigger type="button" aria-haspopup="dialog" aria-controls="about-card" hidden>Ver mi credencial</button></div>
         <div class="about-copy reveal">
           <p class="about-lead">Estudio Ingeniería de Sistemas y me enfoco en desarrollo frontend y diseño UX/UI.</p>
           <p>Me interesa construir interfaces claras, funcionales y fáciles de usar. También trabajo con backend, bases de datos, IoT y calidad de software, porque entender el sistema completo ayuda a tomar mejores decisiones en el frontend.</p>
@@ -325,7 +340,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Escríbeme por WhatsApp ↗
+                Escríbeme por WhatsApp
               </a>
 
               <span class="contact-channels">
@@ -376,18 +391,18 @@
                 <h2 id="badge-name">Henry<br /><span>RIVERA</span></h2>
                 <p id="badge-role">Frontend Developer<br />&amp; UX/UI</p>
                 <a class="badge-email" href="mailto:henryriveramendez@gmail.com">henryriveramendez<wbr>@gmail.com</a>
-                <a class="badge-whatsapp" href="https://wa.me/59176916697" target="_blank" rel="noopener noreferrer">Hablemos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H5a2 2 0 0 0-2 2c0 8 6 14 14 14a2 2 0 0 0 2-2v-3l-5-2-2 2a12 12 0 0 1-5-5l2-2Z" /><path d="M15 3v6m-3-3h6M20 9v4m-2-2h4" /></svg><span aria-hidden="true">↗</span></a>
+                <a class="badge-whatsapp" href="https://wa.me/59176916697" target="_blank" rel="noopener noreferrer">Hablemos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H5a2 2 0 0 0-2 2c0 8 6 14 14 14a2 2 0 0 0 2-2v-3l-5-2-2 2a12 12 0 0 1-5-5l2-2Z" /><path d="M15 3v6m-3-3h6M20 9v4m-2-2h4" /></svg></a>
                 <p class="badge-note">por WhatsApp está bien :)</p>
               </div>
             </div>
-            <div class="badge-bottom"><span>Estudiante de Ingeniería de Sistemas</span><span aria-hidden="true">✳</span></div>
+            <div class="badge-bottom"><span>Estudiante de Ingeniería de Sistemas</span><span class="burst" aria-hidden="true"></span></div>
           </div>
         </article>
       </div>
     </dialog>
 
     <footer class="site-footer">
-      <div class="shell footer-inner"><span>© <span data-year></span> Henry Rivera</span><span>Diseñado, desarrollado y debuggeado por Henry Rivera.<small>Si encontraste un bug, técnicamente es una feature.</small></span><a href="#inicio">Volver arriba ↑</a></div>
+      <div class="shell footer-inner"><span>© <span data-year></span> Henry Rivera</span><span>Diseñado, desarrollado y debuggeado por Henry Rivera.<small>Si encontraste un bug, técnicamente es una feature.</small></span><a href="#inicio">Volver arriba</a></div>
     </footer>
   </body>
 </html>

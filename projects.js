@@ -6,6 +6,7 @@
     const slides = [...showcase.querySelectorAll('[data-work-slide]')];
     const selectors = [...showcase.querySelectorAll('[data-work-select]')];
     const play = showcase.querySelector('[data-work-play]');
+    const playLabel = play.querySelector('[data-play-label]');
     let current = 0;
     let playing = !motion.matches;
     let visible = false;
@@ -21,9 +22,10 @@
       }
     }
     function updatePlay() {
-      play.setAttribute('aria-label', playing ? 'Pausar rotación automática' : 'Iniciar rotación automática');
+      const action = playing ? 'pause' : 'start';
+      play.setAttribute('aria-label', play.dataset[action]);
       play.toggleAttribute('data-playing', playing);
-      play.querySelector('[data-play-label]').textContent = playing ? 'Pausar rotación' : 'Iniciar rotación';
+      playLabel.textContent = playLabel.dataset[action];
       schedule();
     }
     function stop() { playing = false; updatePlay(); }
@@ -151,6 +153,7 @@
   const cards = [...document.querySelectorAll('[data-project-card]')];
   if (!cards.length) return;
   const filters = [...document.querySelectorAll('[data-filter]')];
+  const filterCount = document.querySelector('[data-filter-count]');
   document.querySelector('[data-gallery-toolbar]').hidden = false;
   function filterProjects(value) {
     let count = 0;
@@ -159,18 +162,21 @@
       if (!card.hidden) count++;
     });
     filters.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.filter === value)));
-    document.querySelector('[data-filter-count]').textContent = `${count} ${count === 1 ? 'proyecto' : 'proyectos'}`;
+    filterCount.textContent = `${count} ${count === 1 ? filterCount.dataset.singular : filterCount.dataset.plural}`;
   }
   filters.forEach((button) => button.addEventListener('click', () => filterProjects(button.dataset.filter)));
 
   const dialog = document.querySelector('[data-project-dialog]');
   const content = dialog.querySelector('[data-project-content]');
   const closeButton = dialog.querySelector('[data-project-close]');
+  const dialogLanguages = document.querySelector('.header-actions .language-switch').cloneNode(true);
+  closeButton.before(dialogLanguages);
   let opener;
   let pushed = false;
   let backdropPressed = false;
 
   function openProject(card) {
+    dialogLanguages.querySelector('a').hash = card.id;
     if (card.hidden) filterProjects('all');
     if (!opener || !card.contains(opener)) opener = card.querySelector('[data-project-open]');
     content.querySelector('video')?.pause();

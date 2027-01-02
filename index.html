@@ -16,19 +16,21 @@
       content="Frontend, UX/UI y desarrollo de software. Interfaces limpias, funcionales y, con suerte, sin bugs."
     />
     <title>Henry Rivera — Frontend Developer</title>
+    <link rel="alternate" hreflang="es" href="index.html" />
+    <link rel="alternate" hreflang="en" href="en/index.html" />
     <link rel="icon" href="favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png" />
     <link rel="manifest" href="site.webmanifest" />
     <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=10" />
-    <script src="script.js?v=7" defer></script>
+    <link rel="stylesheet" href="styles.css?v=11" />
+    <script src="script.js?v=8" defer></script>
     <link rel="stylesheet" href="badge.css?v=1" />
-    <script src="badge.js?v=1" defer></script>
-    <script src="hero-cherries.js?v=4" defer></script>
-    <link rel="stylesheet" href="projects.css?v=6" />
-    <script src="projects.js?v=3" defer></script>
+    <script src="badge.js?v=2" defer></script>
+    <script src="hero-cherries.js?v=5" defer></script>
+    <link rel="stylesheet" href="projects.css?v=7" />
+    <script src="projects.js?v=4" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -47,7 +49,12 @@
         </nav>
 
         <div class="header-actions">
-          <button class="icon-button" type="button" data-theme-toggle aria-label="Cambiar tema">
+          <nav class="language-switch" aria-label="Idioma">
+            <span lang="es" aria-current="page">ES</span>
+            <span aria-hidden="true">/</span>
+            <a lang="en" hreflang="en" href="en/index.html" aria-label="English">EN</a>
+          </nav>
+          <button class="icon-button" type="button" data-theme-toggle data-light="Cambiar a modo claro" data-dark="Cambiar a modo oscuro" aria-label="Cambiar tema">
             <svg class="theme-sun" aria-hidden="true" viewBox="0 0 24 24">
               <circle cx="12" cy="12" r="3.5"></circle>
               <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path>
@@ -66,6 +73,8 @@
             class="menu-button"
             type="button"
             data-menu-button
+            data-open="Abrir menú"
+            data-close="Cerrar menú"
             aria-expanded="false"
             aria-controls="mobile-menu"
           >
@@ -102,7 +111,7 @@
             </a>
           </div>
         </div>
-        <button type="button" class="cherries" data-cherries aria-label="Poner gafas de sol a las cerezas" aria-pressed="false" disabled>
+        <button type="button" class="cherries" data-cherries data-shades="¡Qué estilo!" aria-label="Poner gafas de sol a las cerezas" aria-pressed="false" disabled>
           <span class="cherry-note" aria-hidden="true">¡Haz clic!
             <svg viewBox="0 0 100 88"><path d="M12 5c-6 34 40 60 49 37C70 13 6 30 44 63q12 10 37 11m-14-15 16 15-19 9"/></svg>
           </span>
@@ -195,14 +204,14 @@
         </div>
         <div class="work-showcase" data-work-showcase role="region" aria-roledescription="carrusel" aria-label="Proyectos destacados">
           <div class="work-controls" hidden>
-            <button class="work-play" type="button" data-work-play aria-label="Pausar rotación automática">
+            <button class="work-play" type="button" data-work-play data-pause="Pausar rotación automática" data-start="Iniciar rotación automática" aria-label="Pausar rotación automática">
               <span class="work-play-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
                   <path class="pause-icon" d="M8 5v14M16 5v14"/>
                   <path class="play-icon" d="M6 4l13 8-13 8Z"/>
                 </svg>
               </span>
-              <span data-play-label>Pausar rotación</span>
+              <span data-play-label data-pause="Pausar rotación" data-start="Iniciar rotación">Pausar rotación</span>
             </button>
             <div class="work-arrows">
               <span class="work-position" data-work-position aria-hidden="true">01 / 05</span>
@@ -319,7 +328,7 @@
         </div>
       </section>
 
-      <section class="section stack-section shell" aria-labelledby="stack-title">
+      <section class="section stack-section shell" id="stack" aria-labelledby="stack-title">
         <div class="section-heading reveal"><div><p class="eyebrow"><span></span> Por esto tengo tantas pestañas abiertas.</p><h2 id="stack-title">Tecnologías<span>.</span></h2></div><p>Herramientas que uso para llevar una idea hasta una solución funcional.</p></div>
         <div class="stack-grid reveal">
           <div><h3>Frontend</h3><p>Angular<br />TypeScript<br />JavaScript<br />HTML<br />CSS</p></div>
@@ -430,7 +439,7 @@
       <div class="badge-tools">
         <p id="badge-tip">Arrástrala para moverla o toca para girarla.</p>
         <div class="badge-actions">
-          <button class="button" type="button" data-badge-flip autofocus>
+          <button class="button" type="button" data-badge-flip data-front="Ver frente" data-back="Ver reverso" autofocus>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7H3V3M3 7a10 10 0 1 1-1 8M12 7v10"/></svg>
             <span>Ver reverso</span>
           </button>

@@ -10,6 +10,12 @@ python3 -m http.server 8080
 
 Luego abre `http://localhost:8080`.
 
+## Idiomas
+
+El selector ES / EN enlaza páginas estáticas. La ruta determina el idioma, de modo que se pueden compartir [la portada en inglés](en/index.html), [la galería](en/projects.html) o una ficha como `en/projects.html#blacksoul`. Los enlaces en español siguen funcionando en la raíz.
+
+Para actualizar el sitio, edita los HTML en español y sus traducciones en `scripts/en.json`. Ejecuta `python3 scripts/english.py` y guarda también los cambios en `en/`. El script usa la biblioteca estándar de Python y avisa si falta una traducción. El servidor solo necesita servir los archivos estáticos.
+
 ## Estructura
 
 - `index.html`: contenido y estructura semántica.

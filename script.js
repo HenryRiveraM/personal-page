@@ -4,6 +4,7 @@ const themeButton = document.querySelector('[data-theme-toggle]');
 const menuButton = document.querySelector('[data-menu-button]');
 const mobileMenu = document.querySelector('[data-mobile-menu]');
 const menuLabel = menuButton.querySelector('.sr-only');
+const languageLink = document.querySelector('.language-switch a');
 const main = document.querySelector('main');
 const footer = document.querySelector('footer');
 const themeColor = document.querySelector('[data-theme-color]');
@@ -15,8 +16,8 @@ const preferredTheme = window.matchMedia('(prefers-color-scheme: dark)').matches
 root.dataset.theme = savedTheme || preferredTheme;
 
 function updateThemeLabel() {
-  const nextTheme = root.dataset.theme === 'dark' ? 'claro' : 'oscuro';
-  themeButton.setAttribute('aria-label', `Cambiar a modo ${nextTheme}`);
+  const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  themeButton.setAttribute('aria-label', themeButton.dataset[nextTheme]);
   themeColor.content = root.dataset.theme === 'dark' ? '#1b1a18' : '#faf6eb';
 }
 
@@ -29,7 +30,7 @@ themeButton.addEventListener('click', () => {
 
 function setMenuState(open, restoreFocus = false) {
   menuButton.setAttribute('aria-expanded', String(open));
-  menuLabel.textContent = open ? 'Cerrar menú' : 'Abrir menú';
+  menuLabel.textContent = open ? menuButton.dataset.close : menuButton.dataset.open;
   mobileMenu.hidden = !open;
   document.body.classList.toggle('menu-open', open);
   main.inert = open;
@@ -65,7 +66,7 @@ document.addEventListener('keydown', (event) => {
   }
 
   if (event.key === 'Tab' && menuOpen) {
-    const focusable = [themeButton, menuButton, ...mobileMenu.querySelectorAll('a')];
+    const focusable = [languageLink, themeButton, menuButton, ...mobileMenu.querySelectorAll('a')];
     const first = focusable[0];
     const last = focusable.at(-1);
     if (event.shiftKey && document.activeElement === first) {
@@ -113,6 +114,15 @@ if ('IntersectionObserver' in window) {
 }
 
 const sections = [...document.querySelectorAll('main section[id]')];
+// Follow the visible section even after scrolling away from the URL fragment.
+function updateLanguageLink() {
+  const section = sections.findLast(item => item.getBoundingClientRect().top <= innerHeight * .4);
+  languageLink.hash = section && section.id !== 'inicio' ? section.id : '';
+}
+languageLink.addEventListener('click', updateLanguageLink);
+languageLink.addEventListener('auxclick', updateLanguageLink);
+languageLink.addEventListener('contextmenu', updateLanguageLink);
+
 const sectionObserver = new IntersectionObserver((entries) => {
   const active = entries.find((entry) => entry.isIntersecting);
   if (!active) return;

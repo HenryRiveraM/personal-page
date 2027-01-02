@@ -89,6 +89,7 @@ body.project-open { overflow: hidden; }
 .project-dialog-top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: .75rem 1.5rem; border-bottom: 1px solid var(--line); background: var(--bg); font: .7rem var(--mono); text-transform: uppercase; }
 .project-dialog-top button { display: flex; align-items: center; gap: .8rem; min-height: 44px; border: 0; background: transparent; cursor: pointer; font: inherit; }
 .project-dialog-top button svg { width: 1.25rem; }
+.project-dialog-top .language-switch { margin-left: auto; margin-right: 1rem; }
 .project-dialog-content { display: grid; grid-template-columns: 1.15fr 1fr; }
 .project-dialog-media { background: var(--mat); padding: 2rem; display: flex; align-items: center; }
 .project-dialog-media img, .project-dialog-media video { width: 100%; height: auto; border-radius: .25rem; display: block; }
@@ -149,6 +150,8 @@ body.project-open { overflow: hidden; }
  .project-dialog-copy { padding: 1.75rem 1.25rem; }
 }
 @media (max-width: 420px) {
+ .project-dialog-top > span { display: none; }
+ .project-dialog-top .language-switch { margin-left: 0; }
  .work-play [data-play-label] { display: none; }
  .work-play-icon { width: 44px; height: 44px; }
  .work-art-top { letter-spacing: 0; }

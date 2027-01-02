@@ -3,6 +3,7 @@
   if (!button) return;
 
   const note = button.querySelector('.cherry-note');
+  const prompt = note.firstChild.textContent;
   const pair = button.querySelector('.cherry-pair');
   const track = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
   button.disabled = false;
@@ -10,7 +11,7 @@
   button.addEventListener('click', () => {
     const wearing = button.getAttribute('aria-pressed') === 'true';
     button.setAttribute('aria-pressed', String(!wearing));
-    note.firstChild.textContent = wearing ? '¡Haz clic!' : '¡Qué estilo!';
+    note.firstChild.textContent = wearing ? prompt : button.dataset.shades;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     pair.animate([
       { transform: 'none' },

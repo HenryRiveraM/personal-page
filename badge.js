@@ -68,8 +68,8 @@
     turn.classList.toggle('is-reversed', reversed);
     front.inert = reversed;
     back.inert = !reversed;
-    flip.querySelector('span').textContent = reversed ? 'Ver frente' : 'Ver reverso';
-    status.textContent = reversed ? 'Perfil profesional' : 'Henry Rivera, Frontend Developer';
+    flip.querySelector('span').textContent = reversed ? flip.dataset.front : flip.dataset.back;
+    status.textContent = reversed ? back.querySelector('h2').textContent : 'Henry Rivera, Frontend Developer';
   }
 
   function turnOver() {

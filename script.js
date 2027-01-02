@@ -126,28 +126,3 @@ const sectionObserver = new IntersectionObserver((entries) => {
 
 sections.forEach((section) => sectionObserver.observe(section));
 document.querySelector('[data-year]').textContent = new Date().getFullYear();
-
-const aboutDialog = document.querySelector('#about-card');
-if (aboutDialog) {
-  const aboutOpener = document.querySelector('[data-about-trigger]');
-  aboutOpener.hidden = false;
-  aboutOpener.addEventListener('click', () => {
-    aboutDialog.showModal();
-    document.body.classList.add('about-open');
-  });
-
-  document.querySelector('[data-about-close]').addEventListener('click', () => aboutDialog.close());
-  // Only dismiss when both ends of the gesture are outside the credential.
-  let aboutBackdropPressed = false;
-  aboutDialog.addEventListener('pointerdown', (event) => {
-    aboutBackdropPressed = event.target === aboutDialog;
-  });
-  aboutDialog.addEventListener('click', (event) => {
-    if (aboutBackdropPressed && event.target === aboutDialog) aboutDialog.close();
-    aboutBackdropPressed = false;
-  });
-  aboutDialog.addEventListener('close', () => {
-    document.body.classList.remove('about-open');
-    aboutOpener?.focus({ preventScroll: true });
-  });
-}

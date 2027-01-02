@@ -16,6 +16,7 @@ Luego abre `http://localhost:8080`.
 - `proyectos.html`: galería completa con filtros y fichas de cada proyecto.
 - `projects.css` y `projects.js`: presentación de proyectos, rotación y fichas ampliables.
 - `styles.css`: sistema visual, responsive y temas claro/oscuro.
+- `badge.css` y `badge.js`: credencial de dos caras, balanceo y controles táctiles.
 - `script.js`: navegación móvil, tema, estados activos y apariciones progresivas.
 - `robots.txt`: acceso básico para rastreadores.
 - `site.webmanifest` y `assets/favicon/`: identidad de navegador, iOS y Android.
@@ -28,7 +29,9 @@ Luego abre `http://localhost:8080`.
 
 Las cerezas siguen el puntero en equipos con ratón. Un clic, un toque o las teclas Intro y Espacio alternan las gafas de sol. Con movimiento reducido se conserva el cambio de expresión y se desactivan el salto y el seguimiento del puntero.
 
-El enlace «Sobre mí» lleva a la biografía, donde el botón «Ver mi credencial» abre la tarjeta personal.
+El enlace «Sobre mí» lleva a la biografía, donde el botón «Ver mi credencial» abre la tarjeta personal. Arrástrala para balancearla. Puedes girarla con un toque, con el botón de giro o con las teclas izquierda y derecha. Escape cierra la vista. Al activar el movimiento reducido, la tarjeta responde al arrastre sin balanceo automático.
+
+La descarga usa `assets/about/henry-rivera-cv.pdf`. Para cambiar el CV, reemplaza el PDF y actualiza el idioma y el tamaño en `#cv-format` de `index.html`.
 
 ## Presentación de proyectos
 
@@ -40,6 +43,5 @@ Para agregar un proyecto, añade una tarjeta con su categoría y plantilla de de
 
 ## Datos pendientes antes de publicar
 
-- Añadir el CV real antes de mostrar un botón de descarga.
 - Confirmar el dominio para agregar canonical, sitemap y datos estructurados con URLs absolutas.
 - Agregar una imagen social (`og:image`) y, si se desea, una fotografía profesional.
